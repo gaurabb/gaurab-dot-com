@@ -1,0 +1,9 @@
+{
+  "name": "gaurabb-staging",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

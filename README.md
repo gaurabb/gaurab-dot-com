@@ -33,6 +33,17 @@ From the project root, run node migration/fetch-media.mjs for the recent article
 
 ## Cloudflare staging
 
-The static build is prepared for Cloudflare Pages with root directory staging, build command npm run build, and output directory dist. A Cloudflare staging deployment has not been created. The build currently sets noindex and nofollow for review. Keep those settings during staging and remove them deliberately before production.
+The `gaurabb-staging` Cloudflare Workers project serves the static build using `staging/wrangler.jsonc`. Configure its Git build with:
+
+- Root directory: `staging`
+- Build command: `npm run build && npm run verify`
+- Deploy command: `npx wrangler deploy --config wrangler.jsonc`
+- Build environment variable: `NODE_VERSION=24.18.0`
+
+The Wrangler configuration explicitly uploads `dist/` as static assets, preserves trailing-slash routes and returns 404 for missing assets. No Astro Cloudflare adapter or Worker entrypoint is needed. Without this configuration, Wrangler's automatic Astro setup attempts to install an adapter and can fail on incompatible peer dependencies.
+
+Cloudflare Pages is also supported with root directory `staging`, build command `npm run build && npm run verify`, and output directory `dist`; Pages does not use the Workers deploy command above.
+
+The build sets noindex and nofollow for review. Keep those settings during staging and remove them deliberately before production. Deployment success still needs to be confirmed in Cloudflare; do not attach the production domain during staging.
 
 No DNS, domain registration, WordPress settings, subscriptions or billing have been changed.
