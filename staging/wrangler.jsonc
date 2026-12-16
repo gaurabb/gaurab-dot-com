@@ -1,8 +1,11 @@
 {
   "name": "gaurabb-staging",
+  "main": "./worker.mjs",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "force-trailing-slash",
     "not_found_handling": "none"
   }

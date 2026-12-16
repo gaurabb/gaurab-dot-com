@@ -1,0 +1,125 @@
+{
+  "note": "Read-only live observations before this local change; not post-deployment results.",
+  "checks": [
+    {
+      "url": "https://gaurabb.com/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:00 GMT",
+        "content-type": "text/html",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "canonicals": []
+    },
+    {
+      "url": "https://gaurabb.com/random-thoughtz/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "content-type": "text/html",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "canonicals": []
+    },
+    {
+      "url": "https://gaurabb.com/2026/01/01/ai-powered-pentesting-evolving-cybersecurity-strategies/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:16 GMT",
+        "content-type": "text/html",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "canonicals": [
+        "https://gaurabb.com/2026/01/01/ai-powered-pentesting-evolving-cybersecurity-strategies/"
+      ]
+    },
+    {
+      "url": "https://gaurabb.com/2016/10/08/isc2-certified-cloud-security-professional-ccsp-my-take/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "content-type": "text/html",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "canonicals": [
+        "https://gaurabb.com/2016/10/08/isc2-certified-cloud-security-professional-ccsp-my-take/"
+      ]
+    },
+    {
+      "url": "https://gaurabb.com/2009/07/29/configuring-sql-server-2008-server-authentication-modes-3/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "content-type": "text/html",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "canonicals": [
+        "https://gaurabb.com/2009/07/29/configuring-sql-server-2008-server-authentication-modes-3/"
+      ]
+    },
+    {
+      "url": "https://gaurabb.com/robots.txt",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "content-type": "text/plain; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [],
+      "canonicals": [],
+      "body": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a content-signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a content-signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a content signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via content signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n"
+    },
+    {
+      "url": "https://gaurabb.com/sitemap.xml",
+      "status": 404,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [],
+      "canonicals": []
+    },
+    {
+      "url": "https://gaurabb.com/feed/",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 10:51:15 GMT",
+        "content-type": "application/rss+xml; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "robotsMeta": [],
+      "canonicals": [],
+      "itemCount": 2
+    }
+  ]
+}

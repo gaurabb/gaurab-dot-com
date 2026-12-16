@@ -2,8 +2,9 @@ import { readFile, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { posts } from '../src/data/posts.mjs';
+import { verifyFeed, parseXml, children, only } from './verify-rss.mjs';
+import { publicPaths, PRODUCTION_ORIGIN } from '../src/data/public-routes.mjs';
 const root = path.resolve('dist');
-const samples = JSON.parse(await readFile('src/data/samples.json','utf8'));
 const pages = JSON.parse(await readFile('src/data/pages.json','utf8'));
 const inventory = JSON.parse(await readFile('src/data/inventory.json','utf8'));
 const sourcePosts = JSON.parse(await readFile('src/data/wordpress-posts.json','utf8'));
@@ -35,7 +36,7 @@ for (const post of posts) {
 for (const page of pages) {
   assert.equal(page.link, inventory.find(p => p.kind === 'page' && p.id === page.id)?.link);
 }
-const expected = ['/', '/random-thoughtz/', '/feed/', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
+const expected = ['/', '/random-thoughtz/', '/feed/', '/sitemap.xml', '/robots.txt', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
 assert.equal(new Set(expected).size, expected.length, 'Colliding routes');
 async function existsRoute(route) {
   const file = path.extname(route) ? path.join(root, route) : path.join(root, route, 'index.html');
@@ -46,7 +47,7 @@ const archive = await readFile('dist/random-thoughtz/index.html', 'utf8');
 const archiveLinks = [...archive.matchAll(/<a\b[^>]*class="archive-item"[^>]*href="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(archiveLinks, posts.map(p => p.path), 'Archive must link to each local post exactly once in date order');
 assert(!archive.includes('Preview includes two migrated posts'), 'Outdated archive preview wording');
-assert(archive.includes('Full RSS migration is still pending'), 'Missing partial RSS notice');
+assert(!archive.includes('Full RSS migration is still pending'), 'Outdated RSS notice');
 for (const post of posts) {
   const html = await readFile(path.join(root, post.path, 'index.html'), 'utf8');
   assert(html.includes(`datetime="${post.date}"`), `Missing publication date for ${post.id}`);
@@ -56,9 +57,20 @@ for (const post of posts) {
   assert(html.includes(body), `Incomplete rendered body for ${post.id}`);
 }
 const feed = await readFile('dist/feed/index.html','utf8');
-assert(feed.includes('<rss version="2.0"'), 'Missing RSS root');
-assert.equal((feed.match(/<item>/g)||[]).length, samples.length);
-for (const sample of samples) assert(feed.includes(sample.source), 'Missing feed item ' + sample.source);
+const feedCount = verifyFeed(feed);
+assert.deepEqual([...publicPaths].sort(), ['/', '/random-thoughtz/', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)].sort());
+const sitemap = parseXml(await readFile('dist/sitemap.xml', 'utf8'));
+assert.equal(sitemap.name, 'urlset');
+assert.equal(sitemap.attributes.xmlns, 'http://www.sitemaps.org/schemas/sitemap/0.9');
+const locations = children(sitemap, 'url').map(node => only(node, 'loc').text);
+assert.deepEqual(locations, publicPaths.map(route => PRODUCTION_ORIGIN + route));
+assert.equal(new Set(locations).size, locations.length);
+assert(!locations.includes(PRODUCTION_ORIGIN + '/feed/'));
+for (const route of publicPaths) {
+  const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
+  assert(html.includes(`rel="canonical" href="${PRODUCTION_ORIGIN}${route}"`), `Missing canonical for ${route}`);
+  assert(html.includes('name="robots" content="noindex, nofollow"'), 'Static previews must remain noindex');
+}
 let checked = 0;
 async function walk(dir) {
   for (const item of await readdir(dir, {withFileTypes:true})) {
@@ -78,4 +90,4 @@ async function walk(dir) {
   }
 }
 await walk(root);
-console.log('Verified ' + posts.length + ' articles, ' + pages.length + ' legacy pages, ' + archiveLinks.length + ' local archive entries, ' + expected.length + ' routes and ' + checked + ' local links. RSS remains a ' + samples.length + '-item preview.');
+console.log('Verified ' + posts.length + ' articles, ' + pages.length + ' legacy pages, ' + archiveLinks.length + ' local archive entries, ' + expected.length + ' routes and ' + checked + ' local links. RSS: ' + feedCount + ' items with legacy GUIDs. Sitemap: ' + locations.length + ' canonical public URLs.');

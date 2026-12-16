@@ -1,0 +1,4 @@
+# Static and local previews stay private to search engines.
+# The Worker serves production crawl rules only on gaurabb.com.
+User-agent: *
+Disallow: /

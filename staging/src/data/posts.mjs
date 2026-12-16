@@ -1,10 +1,10 @@
 import wordpressPosts from './wordpress-posts.json' with { type: 'json' };
 import samples from './samples.json' with { type: 'json' };
 
-// Keep the original samples authoritative, including the separate preview feed.
+// Keep the original samples authoritative; archive and RSS share this collection.
 // The source snapshot supplies their taxonomy metadata and all other articles.
 const sampleById = new Map(samples.map(post => [post.id, post]));
-export const posts = wordpressPosts.map(post => ({
+export const posts = wordpressPosts.filter(post => post.status === 'publish' && post.type === 'post').map(post => ({
   id: post.id,
   title: post.title,
   date: post.date,

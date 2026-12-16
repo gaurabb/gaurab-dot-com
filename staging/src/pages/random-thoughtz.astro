@@ -12,7 +12,6 @@ import { posts } from '../data/posts.mjs';
         <time datetime={p.date}>{p.date.slice(0,10)}</time><span set:html={p.title} /><span aria-hidden="true">→</span>
       </a>)}
     </div>
-    <p><a class="text-link" href="/feed/">RSS preview →</a></p>
-    <p class="preview-note">The RSS feed currently contains two sample articles. Full RSS migration is still pending.</p>
+    <p><a class="text-link" href="/feed/">Subscribe via RSS →</a></p>
   </div>
 </Site>

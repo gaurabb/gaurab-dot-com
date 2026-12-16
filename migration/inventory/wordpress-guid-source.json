@@ -1,0 +1,872 @@
+{
+  "siteId": 23997990,
+  "retrievedOn": "2026-12-16",
+  "source": "https://public-api.wordpress.com/wp/v2/sites/23997990/posts?per_page=100&_fields=id,guid,date,date_gmt,link,status",
+  "preCutoverSnapshotAvailable": false,
+  "exportStatus": "Latest WordPress export expired 2017-07-27; no local WXR found.",
+  "itemLimit": 10,
+  "itemLimitEvidence": "Default requested by owner; no pre-cutover feed snapshot available.",
+  "isPermaLinkEvidence": "WordPress standard wp-includes/feed-rss2.php uses false. Not verified against the historical feed.",
+  "posts": [
+    {
+      "id": 911,
+      "date": "2026-01-01T12:48:00",
+      "date_gmt": "2026-01-01T20:48:00",
+      "guid": {
+        "rendered": "https://gaurabb.com/?p=911"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2026/01/01/ai-powered-pentesting-evolving-cybersecurity-strategies/"
+    },
+    {
+      "id": 889,
+      "date": "2023-11-03T04:29:41",
+      "date_gmt": "2023-11-03T11:29:41",
+      "guid": {
+        "rendered": "https://gaurabb.com/?p=889"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2023/11/03/ramping-up-your-product-security-team-for-an-ai-first-world-post-1/"
+    },
+    {
+      "id": 876,
+      "date": "2023-04-05T20:16:20",
+      "date_gmt": "2023-04-06T03:16:20",
+      "guid": {
+        "rendered": "https://gaurabb.com/?p=876"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2023/04/05/building-strong-security-foundations/"
+    },
+    {
+      "id": 871,
+      "date": "2020-12-15T20:06:00",
+      "date_gmt": "2020-12-16T04:06:00",
+      "guid": {
+        "rendered": "https://gaurabb.com/?p=871"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2020/12/15/appsec360-the-backstory/"
+    },
+    {
+      "id": 862,
+      "date": "2018-10-22T12:56:12",
+      "date_gmt": "2018-10-22T19:56:12",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=862"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2018/10/22/setting-up-virtualenvwrapper/"
+    },
+    {
+      "id": 855,
+      "date": "2017-12-03T16:29:18",
+      "date_gmt": "2017-12-04T00:29:18",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=855"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2017/12/03/employee-onboarding-at-checkr/"
+    },
+    {
+      "id": 799,
+      "date": "2017-04-04T22:41:50",
+      "date_gmt": "2017-04-05T05:41:50",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=799"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2017/04/04/please-check-gdb-is-codesigned-macos-sierra/"
+    },
+    {
+      "id": 766,
+      "date": "2016-12-28T12:31:15",
+      "date_gmt": "2016-12-28T20:31:15",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=766"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/12/28/concurrency-tidbit-to-go/"
+    },
+    {
+      "id": 712,
+      "date": "2016-10-14T20:17:41",
+      "date_gmt": "2016-10-15T03:17:41",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=712"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/10/14/aws-boto-key-pair-creation-regions-matter/"
+    },
+    {
+      "id": 699,
+      "date": "2016-10-08T23:34:56",
+      "date_gmt": "2016-10-09T06:34:56",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=699"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/10/08/isc2-certified-cloud-security-professional-ccsp-my-take/"
+    },
+    {
+      "id": 752,
+      "date": "2016-09-30T22:23:45",
+      "date_gmt": "2016-10-01T05:23:45",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=752"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/09/30/aws-s3-error-invalidlocationconstraint-the-specified-location-constraint-is-not-valid/"
+    },
+    {
+      "id": 676,
+      "date": "2016-02-17T09:18:42",
+      "date_gmt": "2016-02-17T17:18:42",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=676"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/02/17/2015-state-of-application-security-closing-the-gap/"
+    },
+    {
+      "id": 648,
+      "date": "2016-02-11T19:53:46",
+      "date_gmt": "2016-02-12T03:53:46",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=648"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/02/11/windows-pup-creating-a-custom-clamav-signature-for-windowpromo-exe/"
+    },
+    {
+      "id": 639,
+      "date": "2016-01-30T11:58:34",
+      "date_gmt": "2016-01-30T19:58:34",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=639"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/01/30/iapp-privacy-technologist-credentials-quick-notes/"
+    },
+    {
+      "id": 694,
+      "date": "2016-01-20T22:14:32",
+      "date_gmt": "2016-01-21T06:14:32",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=694"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2016/01/20/wordpress-blog-with-2fa-setup-for-windows-live-writer/"
+    },
+    {
+      "id": 596,
+      "date": "2015-08-05T22:16:46",
+      "date_gmt": "2015-08-06T05:16:46",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=596"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2015/08/05/aws-solutions-architect-associate-certification-quick-notes/"
+    },
+    {
+      "id": 607,
+      "date": "2015-08-02T15:56:00",
+      "date_gmt": "2015-08-02T22:56:00",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=607"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2015/08/02/diffie-hellman-key-exchange/"
+    },
+    {
+      "id": 591,
+      "date": "2015-05-26T22:07:26",
+      "date_gmt": "2015-05-27T05:07:26",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=591"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2015/05/26/http-secure-headers-how-prevalent-are-these/"
+    },
+    {
+      "id": 580,
+      "date": "2015-05-22T10:17:39",
+      "date_gmt": "2015-05-22T17:17:39",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=580"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2015/05/22/drag-microsoft-office-excel-conditional-format/"
+    },
+    {
+      "id": 548,
+      "date": "2015-02-02T23:26:00",
+      "date_gmt": "2015-02-03T06:26:00",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=548"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2015/02/02/548/"
+    },
+    {
+      "id": 495,
+      "date": "2014-04-30T01:30:43",
+      "date_gmt": "2014-04-30T05:30:43",
+      "guid": {
+        "rendered": "http://gaurabb.com/?p=495"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2014/04/30/gamesec-unity3d-1/"
+    },
+    {
+      "id": 518,
+      "date": "2014-02-09T21:15:43",
+      "date_gmt": "2014-02-10T02:15:43",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/?p=518"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2014/02/09/cors-cross-origin-resource-sharing-a-simple-example/"
+    },
+    {
+      "id": 482,
+      "date": "2014-01-26T01:58:00",
+      "date_gmt": "2014-01-26T06:58:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=482"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2014/01/26/no-such-host-is-known-error-for-new-tcpclient-socket-connection-set-up/"
+    },
+    {
+      "id": 474,
+      "date": "2013-09-09T19:26:00",
+      "date_gmt": "2013-09-09T23:26:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=474"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2013/09/09/rails-routesresources/"
+    },
+    {
+      "id": 460,
+      "date": "2013-04-11T21:43:00",
+      "date_gmt": "2013-04-12T01:43:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=460"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2013/04/11/java-mis-adventures-stumbling-block-1-putting-class-files-in-different-location-then-the-source-file/"
+    },
+    {
+      "id": 446,
+      "date": "2013-01-16T19:55:00",
+      "date_gmt": "2013-01-16T23:55:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=446"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2013/01/16/backtrack-clean-hard-drive-install/"
+    },
+    {
+      "id": 470,
+      "date": "2013-01-04T08:57:00",
+      "date_gmt": "2013-01-04T13:57:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=470"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2013/01/04/python-print-to-a-log-error/"
+    },
+    {
+      "id": 433,
+      "date": "2012-09-27T22:34:00",
+      "date_gmt": "2012-09-28T02:34:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=433"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/09/27/bsimm-in-its-4th-incarnation-is-here/"
+    },
+    {
+      "id": 359,
+      "date": "2012-09-04T18:06:00",
+      "date_gmt": "2012-09-05T00:06:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=359"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/09/04/encoding-notes-around-mvchtmlstring-class-and-model-code-syntax/"
+    },
+    {
+      "id": 243,
+      "date": "2012-07-12T11:04:25",
+      "date_gmt": "2012-07-12T15:04:25",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/?p=243"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/07/12/the-latest-cyber-risk-report-from-hp-dvlabs/"
+    },
+    {
+      "id": 323,
+      "date": "2012-07-02T16:28:00",
+      "date_gmt": "2012-07-02T20:28:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=323"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/07/02/threat-modeling-stride-cia3a-mapping/"
+    },
+    {
+      "id": 295,
+      "date": "2012-06-01T19:51:00",
+      "date_gmt": "2012-06-02T01:51:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=295"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/06/01/secure-file-upload-best-practices/"
+    },
+    {
+      "id": 309,
+      "date": "2012-04-03T11:02:27",
+      "date_gmt": "2012-04-03T17:02:27",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/?p=309"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/04/03/terminal-services-windows-server-2008/"
+    },
+    {
+      "id": 303,
+      "date": "2012-04-03T10:06:08",
+      "date_gmt": "2012-04-03T14:06:08",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/?p=303"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/04/03/good-videos-on-internet-protocol-security-ipsec/"
+    },
+    {
+      "id": 442,
+      "date": "2012-04-01T14:27:00",
+      "date_gmt": "2012-04-01T18:27:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=442"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/04/01/import-data-from-an-excel-file-to-sql-server/"
+    },
+    {
+      "id": 301,
+      "date": "2012-03-14T14:28:00",
+      "date_gmt": "2012-03-14T20:28:00",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=301"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/03/14/wcf-error/"
+    },
+    {
+      "id": 241,
+      "date": "2012-02-03T19:23:02",
+      "date_gmt": "2012-02-03T10:23:02",
+      "guid": {
+        "rendered": "https://gbhat.wordpress.com/?p=241"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/02/03/few-scribbles-from-windows-8/"
+    },
+    {
+      "id": 170,
+      "date": "2012-01-07T22:59:00",
+      "date_gmt": "2012-01-07T13:59:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2012/01/07/asp-net-validaterequest-page-attribute-should-never-be-the-single-point-of-check-against-scripting-inputs"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2012/01/07/asp-net-validaterequest-page-attribute-should-never-be-the-single-point-of-check-against-scripting-inputs/"
+    },
+    {
+      "id": 171,
+      "date": "2011-12-30T18:22:00",
+      "date_gmt": "2011-12-30T09:22:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/12/30/access-control-basic-must-knows"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/12/30/access-control-basic-must-knows/"
+    },
+    {
+      "id": 172,
+      "date": "2011-12-18T12:21:00",
+      "date_gmt": "2011-12-18T03:21:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/12/18/yahoo-paranoids-notethis-is-kind-of-silly"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/12/18/yahoo-paranoids-notethis-is-kind-of-silly/"
+    },
+    {
+      "id": 173,
+      "date": "2011-12-08T13:11:00",
+      "date_gmt": "2011-12-08T04:11:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/12/08/bit-manipulation-just-dont-get-it"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/12/08/bit-manipulation-just-dont-get-it/"
+    },
+    {
+      "id": 174,
+      "date": "2011-11-22T13:12:00",
+      "date_gmt": "2011-11-22T18:12:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/11/22/unable-to-resolve-a-reference-to-microsoft-csharp-assembly-in-a-net-project"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/11/22/unable-to-resolve-a-reference-to-microsoft-csharp-assembly-in-a-net-project/"
+    },
+    {
+      "id": 175,
+      "date": "2011-09-07T23:50:00",
+      "date_gmt": "2011-09-07T14:50:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/09/07/http-500-internal-server-error-while-deploying-a-website-created-in-asp-net-and-net-framework-4-0-in-iis-7-5"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/09/07/http-500-internal-server-error-while-deploying-a-website-created-in-asp-net-and-net-framework-4-0-in-iis-7-5/"
+    },
+    {
+      "id": 176,
+      "date": "2011-08-26T02:09:00",
+      "date_gmt": "2011-08-25T17:09:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/08/26/entity-framework-4-0-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/08/26/entity-framework-4-0-2/"
+    },
+    {
+      "id": 177,
+      "date": "2011-08-26T02:00:00",
+      "date_gmt": "2011-08-25T17:00:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/08/26/ado-net-entity-framework-4-0-1"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/08/26/ado-net-entity-framework-4-0-1/"
+    },
+    {
+      "id": 178,
+      "date": "2011-06-13T11:59:00",
+      "date_gmt": "2011-06-13T02:59:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/06/13/short-notes-on-public-key-infrastructure-part-1"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/06/13/short-notes-on-public-key-infrastructure-part-1/"
+    },
+    {
+      "id": 179,
+      "date": "2011-06-09T23:48:00",
+      "date_gmt": "2011-06-09T14:48:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/06/09/web-application-threat-modeling-its-hot-and-buzzing"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/06/09/web-application-threat-modeling-its-hot-and-buzzing/"
+    },
+    {
+      "id": 180,
+      "date": "2011-04-03T23:52:00",
+      "date_gmt": "2011-04-03T14:52:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/04/03/authentication-and-authentication-protocols-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/04/03/authentication-and-authentication-protocols-2/"
+    },
+    {
+      "id": 181,
+      "date": "2011-04-02T04:04:00",
+      "date_gmt": "2011-04-01T19:04:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/04/02/information-security-phishing-and-microsoft-phishing-filters-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/04/02/information-security-phishing-and-microsoft-phishing-filters-2/"
+    },
+    {
+      "id": 182,
+      "date": "2011-04-02T03:22:00",
+      "date_gmt": "2011-04-01T18:22:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/04/02/application-security-internet-explorer-and-cross-site-scripting-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/04/02/application-security-internet-explorer-and-cross-site-scripting-2/"
+    },
+    {
+      "id": 183,
+      "date": "2011-04-02T02:29:00",
+      "date_gmt": "2011-04-01T17:29:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/04/02/application-security-internet-explorer-8-vulnerabilities-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/04/02/application-security-internet-explorer-8-vulnerabilities-2/"
+    },
+    {
+      "id": 184,
+      "date": "2011-04-02T01:21:00",
+      "date_gmt": "2011-04-01T16:21:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/04/02/application-security-what-is-cia-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/04/02/application-security-what-is-cia-2/"
+    },
+    {
+      "id": 185,
+      "date": "2011-01-16T16:46:00",
+      "date_gmt": "2011-01-16T07:46:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/01/16/find-width-of-a-tree-pointed-by-head-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/01/16/find-width-of-a-tree-pointed-by-head-2/"
+    },
+    {
+      "id": 186,
+      "date": "2011-01-06T15:00:00",
+      "date_gmt": "2011-01-06T06:00:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/01/06/setting-up-the-microsoft-windows-7-event-viewer-to-display-security-errors-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/01/06/setting-up-the-microsoft-windows-7-event-viewer-to-display-security-errors-2/"
+    },
+    {
+      "id": 187,
+      "date": "2011-01-03T03:34:00",
+      "date_gmt": "2011-01-03T08:34:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/01/03/implement-a-stack-in-c-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/01/03/implement-a-stack-in-c-2/"
+    },
+    {
+      "id": 188,
+      "date": "2011-01-01T17:11:00",
+      "date_gmt": "2011-01-01T08:11:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2011/01/01/sdl-threat-modeling-tool-demo-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2011/01/01/sdl-threat-modeling-tool-demo-2/"
+    },
+    {
+      "id": 189,
+      "date": "2010-12-30T12:51:00",
+      "date_gmt": "2010-12-30T03:51:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/30/projectpath-dbprojcannot-be-opened-because-its-project-type-dbproj-is-not-supported-by-this-version-of-the-application-to-open-it-please-use-a-version-that-supports-this-type-of-project"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/30/projectpath-dbprojcannot-be-opened-because-its-project-type-dbproj-is-not-supported-by-this-version-of-the-application-to-open-it-please-use-a-version-that-supports-this-type-of-project/"
+    },
+    {
+      "id": 190,
+      "date": "2010-12-28T15:04:00",
+      "date_gmt": "2010-12-28T20:04:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/28/reverse-a-string-in-c-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/28/reverse-a-string-in-c-2/"
+    },
+    {
+      "id": 191,
+      "date": "2010-12-28T14:29:00",
+      "date_gmt": "2010-12-28T05:29:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/28/finding-if-a-string-contains-all-unique-characters-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/28/finding-if-a-string-contains-all-unique-characters-2/"
+    },
+    {
+      "id": 192,
+      "date": "2010-12-09T01:43:00",
+      "date_gmt": "2010-12-08T16:43:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/09/remove-duplicates-from-an-unsorted-single-linked-list-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/09/remove-duplicates-from-an-unsorted-single-linked-list-2/"
+    },
+    {
+      "id": 193,
+      "date": "2010-12-09T01:12:00",
+      "date_gmt": "2010-12-08T16:12:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/09/c-compilation-error-error-c2470-sllist-looks-like-a-function-definition-but-there-is-no-parameter-list-skipping-apparent-body-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/09/c-compilation-error-error-c2470-sllist-looks-like-a-function-definition-but-there-is-no-parameter-list-skipping-apparent-body-2/"
+    },
+    {
+      "id": 194,
+      "date": "2010-12-08T16:45:00",
+      "date_gmt": "2010-12-08T07:45:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/08/design-a-doubly-linked-list-and-perform-the-following-operations-1add-nodes-to-both-front-and-rear-2display-the-list-3delete-nodes-at-front-tail-and-nth-position-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/08/design-a-doubly-linked-list-and-perform-the-following-operations-1add-nodes-to-both-front-and-rear-2display-the-list-3delete-nodes-at-front-tail-and-nth-position-2/"
+    },
+    {
+      "id": 195,
+      "date": "2010-12-05T17:22:00",
+      "date_gmt": "2010-12-05T08:22:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/05/creating-a-stack-using-linked-list-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/05/creating-a-stack-using-linked-list-2/"
+    },
+    {
+      "id": 196,
+      "date": "2010-12-04T22:21:00",
+      "date_gmt": "2010-12-04T13:21:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/12/04/createdeleteinsert-single-linked-list"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/12/04/createdeleteinsert-single-linked-list/"
+    },
+    {
+      "id": 197,
+      "date": "2010-11-18T03:36:00",
+      "date_gmt": "2010-11-18T08:36:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/11/18/find-the-nth-element-from-last-in-a-linked-list-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/11/18/find-the-nth-element-from-last-in-a-linked-list-2/"
+    },
+    {
+      "id": 198,
+      "date": "2010-11-18T03:15:00",
+      "date_gmt": "2010-11-18T08:15:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/11/18/find-the-nth-element-in-a-linked-list-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/11/18/find-the-nth-element-in-a-linked-list-2/"
+    },
+    {
+      "id": 199,
+      "date": "2010-11-17T23:06:00",
+      "date_gmt": "2010-11-18T04:06:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/11/17/write-a-function-to-reverse-a-linked-list-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/11/17/write-a-function-to-reverse-a-linked-list-2/"
+    },
+    {
+      "id": 200,
+      "date": "2010-11-16T23:53:00",
+      "date_gmt": "2010-11-17T04:53:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/11/16/linked-list-problems-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/11/16/linked-list-problems-2/"
+    },
+    {
+      "id": 201,
+      "date": "2010-09-02T02:56:00",
+      "date_gmt": "2010-09-02T06:56:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/09/02/wp7-app-development-error-icon-file-applicationicon-png-not-found-make-sure-that-the-file-is-present-in-the-application-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/09/02/wp7-app-development-error-icon-file-applicationicon-png-not-found-make-sure-that-the-file-is-present-in-the-application-2/"
+    },
+    {
+      "id": 202,
+      "date": "2010-09-01T23:26:00",
+      "date_gmt": "2010-09-01T14:26:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/09/01/error-could-not-load-type-system-servicemodel-activation-httpmodule-from-assembly-system-servicemodel-version-0-0-0-cultureneutral-publickeytoken-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/09/01/error-could-not-load-type-system-servicemodel-activation-httpmodule-from-assembly-system-servicemodel-version-0-0-0-cultureneutral-publickeytoken-2/"
+    },
+    {
+      "id": 203,
+      "date": "2010-08-24T13:30:00",
+      "date_gmt": "2010-08-24T17:30:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/08/24/wcf-publishing-error-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/08/24/wcf-publishing-error-2/"
+    },
+    {
+      "id": 204,
+      "date": "2010-08-20T02:21:00",
+      "date_gmt": "2010-08-20T06:21:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/08/20/iis-7-error-when-deploying-asp-net-web-service-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/08/20/iis-7-error-when-deploying-asp-net-web-service-2/"
+    },
+    {
+      "id": 205,
+      "date": "2010-08-17T19:35:00",
+      "date_gmt": "2010-08-17T10:35:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/08/17/sql-server-2008-protocols-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/08/17/sql-server-2008-protocols-2/"
+    },
+    {
+      "id": 206,
+      "date": "2010-08-07T00:28:00",
+      "date_gmt": "2010-08-07T04:28:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/08/07/las-vegas-blackhat-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/08/07/las-vegas-blackhat-2/"
+    },
+    {
+      "id": 207,
+      "date": "2010-07-18T04:48:00",
+      "date_gmt": "2010-07-17T19:48:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/07/18/register-asp-net-4-0-handler-mappings-in-iis-2"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/07/18/register-asp-net-4-0-handler-mappings-in-iis-2/"
+    },
+    {
+      "id": 208,
+      "date": "2010-06-06T02:29:00",
+      "date_gmt": "2010-06-05T17:29:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/06/06/struggles-at-learning-wcf-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/06/06/struggles-at-learning-wcf-3/"
+    },
+    {
+      "id": 209,
+      "date": "2010-05-26T18:07:00",
+      "date_gmt": "2010-05-26T09:07:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/05/26/visual-studio-2008-x64-debugger-error-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/05/26/visual-studio-2008-x64-debugger-error-3/"
+    },
+    {
+      "id": 26,
+      "date": "2010-05-26T09:09:00",
+      "date_gmt": "2010-05-26T15:09:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/05/26/wcf-exception-system-servicemodel-protocolexception-was-unhandled"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/05/26/wcf-exception-system-servicemodel-protocolexception-was-unhandled/"
+    },
+    {
+      "id": 210,
+      "date": "2010-04-03T14:03:00",
+      "date_gmt": "2010-04-03T05:03:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/04/03/sql-injection-mitigations-is-sp_executesql-enough"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/04/03/sql-injection-mitigations-is-sp_executesql-enough/"
+    },
+    {
+      "id": 211,
+      "date": "2010-04-01T15:06:00",
+      "date_gmt": "2010-04-01T06:06:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/04/01/sql-injection-the-way-i-learnt-it"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/04/01/sql-injection-the-way-i-learnt-it/"
+    },
+    {
+      "id": 212,
+      "date": "2010-01-12T00:44:00",
+      "date_gmt": "2010-01-11T15:44:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/01/12/install-os-on-a-vpc-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/01/12/install-os-on-a-vpc-3/"
+    },
+    {
+      "id": 213,
+      "date": "2010-01-10T04:17:00",
+      "date_gmt": "2010-01-09T19:17:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2010/01/10/vpc-image-unable-to-connect-to-internet-when-using-wireless-connectivity-on-host-machine-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2010/01/10/vpc-image-unable-to-connect-to-internet-when-using-wireless-connectivity-on-host-machine-3/"
+    },
+    {
+      "id": 214,
+      "date": "2009-12-06T02:51:00",
+      "date_gmt": "2009-12-05T17:51:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2009/12/06/silverlight-textblock-and-xss-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2009/12/06/silverlight-textblock-and-xss-3/"
+    },
+    {
+      "id": 215,
+      "date": "2009-09-06T15:41:00",
+      "date_gmt": "2009-09-06T06:41:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2009/09/06/cross-site-scripting-part-1-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2009/09/06/cross-site-scripting-part-1-3/"
+    },
+    {
+      "id": 216,
+      "date": "2009-07-30T20:11:00",
+      "date_gmt": "2009-07-30T11:11:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2009/07/30/bind-data-to-a-drop-down-list-in-a-aspx-page-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2009/07/30/bind-data-to-a-drop-down-list-in-a-aspx-page-3/"
+    },
+    {
+      "id": 217,
+      "date": "2009-07-29T01:44:00",
+      "date_gmt": "2009-07-28T16:44:00",
+      "guid": {
+        "rendered": "http://gbhat.wordpress.com/2009/07/29/configuring-sql-server-2008-server-authentication-modes-3"
+      },
+      "status": "publish",
+      "link": "https://gaurabb.com/2009/07/29/configuring-sql-server-2008-server-authentication-modes-3/"
+    }
+  ]
+}
