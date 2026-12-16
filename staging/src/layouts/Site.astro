@@ -1,0 +1,33 @@
+---
+import '../styles/site.css';
+const { title = 'Gaurab Bhattacharjee', description = 'Enterprise cybersecurity, operational resilience and governance.', canonical } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="Random Thoughtz" href="/feed/" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Gaurab Bhattacharjee home"><span class="brand-mark">GB</span><span>Gaurab Bhattacharjee</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/#work">Experience</a>
+          <a href="/random-thoughtz/">Writing</a>
+          <a href="/#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner"><span>Gaurab Bhattacharjee</span><a href="/random-thoughtz/">Random Thoughtz archive</a><a href="/feed/">RSS feed</a></div>
+    </footer>
+  </body>
+</html>

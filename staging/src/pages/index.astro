@@ -1,0 +1,61 @@
+---
+import Site from '../layouts/Site.astro';
+import inventory from '../data/inventory.json';
+const writing = [911, 889, 876].map(id => inventory.find(p => p.id === id)).filter(Boolean);
+const migrated = new Set([911, 699]);
+---
+<Site title="Gaurab Bhattacharjee | Cybersecurity Leadership" description="Gaurab Bhattacharjee is a Melbourne-based cybersecurity leader focused on enterprise risk, operational resilience, governance and assurance.">
+  <section class="shell hero executive-hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Cybersecurity leadership · Melbourne</p>
+      <h1>Gaurab<br />Bhattacharjee</h1>
+      <p class="lead">Enterprise cybersecurity leadership for complex, regulated environments.</p>
+      <p class="intro">I build security functions that protect critical operations and customer trust. I connect cyber risk, investment and regulatory obligations to decisions business leaders can act on.</p>
+      <div class="actions">
+        <a class="button" href="#work">Explore experience →</a>
+        <a class="text-link" href="#approach">My approach ↓</a>
+      </div>
+    </div>
+    <aside class="executive-panel" aria-label="Operating priorities">
+      <p class="panel-kicker">Operating priorities</p>
+      <div class="priority"><span>01</span><div><h2>Risk &amp; investment</h2><p>Prioritise investment against business impact and risk appetite.</p></div></div>
+      <div class="priority"><span>02</span><div><h2>Operational resilience</h2><p>Strengthen the ability to withstand disruption, respond and recover.</p></div></div>
+      <div class="priority"><span>03</span><div><h2>Governance &amp; assurance</h2><p>Give leaders evidence of control effectiveness and residual risk.</p></div></div>
+    </aside>
+  </section>
+  <section class="evidence-band" aria-label="Career highlights">
+    <div class="shell evidence-grid">
+      <div><strong>20+ years</strong><span>Security &amp; software experience</span></div>
+      <div><strong>Director of Cybersecurity</strong><span>GO1</span></div>
+      <div><strong>3-person team</strong><span>Built a security capability at Sportsbet</span></div>
+    </div>
+  </section>
+  <section id="approach" class="shell approach-section">
+    <p class="eyebrow">01 / Leadership approach</p>
+    <h2>How I run security</h2>
+    <p class="section-intro">I focus on protecting critical services, making risk visible and giving accountable owners the information and resources to act.</p>
+    <div class="work-grid">
+      <article class="work-card"><p class="tag">Strategy</p><h3>Make trade-offs explicit</h3><p>Set a multi-year roadmap around business priorities, risk appetite and investment capacity. Give executives and the board a clear view of what we will address, what we will accept and why.</p></article>
+      <article class="work-card"><p class="tag">Operations</p><h3>Build for response</h3><p>Connect detection, vulnerability management and incident response to accountable owners. Use exercises and operational signals to identify gaps in resilience.</p></article>
+      <article class="work-card"><p class="tag">Assurance</p><h3>Earn trust through evidence</h3><p>Connect controls and assurance to how teams actually work. Give executives, customers and auditors a clear view of progress and residual risk.</p></article>
+    </div>
+  </section>
+  <section id="work" class="section-wrap">
+    <div class="shell">
+      <p class="eyebrow">02 / Selected experience</p>
+      <h2>Security leadership in practice</h2>
+      <div class="experience-list">
+        <article class="experience-item"><div><p class="tag">Current role</p><h3>GO1</h3><p class="role-title">Director of Cybersecurity</p></div><p>Own security strategy across enterprise and product security, operations, governance and IT. Shape the multi-year roadmap, AI governance and assurance priorities in partnership with technology leadership.</p></article>
+        <article class="experience-item"><div><p class="tag">Financial services</p><h3>Zero Financial / Avant</h3><p class="role-title">Director of Security</p></div><p>Held security leadership responsibility in financial services, bringing experience in protecting digital financial platforms and operating in a regulated environment.</p></article>
+        <article class="experience-item"><div><p class="tag">Product security</p><h3>Sportsbet</h3><p class="role-title">Product &amp; application security</p></div><p>Defined the application security strategy, secured executive support and built a dedicated three-person team. Embedded security reviews and risk-based remediation across engineering teams in a regulated environment.</p></article>
+      </div>
+      <article class="founder-note"><div><p class="tag">Founder project</p><h3>Secuarden AI</h3></div><p>Building governance and evidence for AI coding agents, connecting permitted actions and policy decisions to code review. Earlier venture work includes Appsec360. <a class="text-link" href="https://secuarden.ai/">Visit Secuarden ↗</a></p></article>
+    </div>
+  </section>
+  <section class="shell writing-feature">
+    <p class="eyebrow">03 / Writing</p>
+    <div class="feature-row"><div><h2>Random Thoughtz</h2><p>Selected writing on security leadership, product security and AI.</p></div><a class="button secondary" href="/random-thoughtz/">Browse the archive →</a></div>
+    {writing.map(p => p && <a class="article-strip" href={migrated.has(p.id) ? p.path : p.link}><span class="tag">{p.date.slice(0,4)}</span><strong set:html={p.title} /><span aria-hidden="true">↗</span></a>)}
+  </section>
+  <section id="about" class="section-wrap"><div class="shell about"><p class="eyebrow">04 / About</p><h2>Connect</h2><p>I’m a Melbourne-based cybersecurity leader with experience across enterprise security, financial services and digital platforms. My focus is on translating cyber risk into sound business decisions and building teams that can execute them.</p><a class="text-link" href="https://www.linkedin.com/in/gaurabb/">Connect on LinkedIn ↗</a></div></section>
+</Site>

@@ -1,0 +1,28 @@
+---
+import Site from '../layouts/Site.astro';
+import samples from '../data/samples.json';
+import pages from '../data/pages.json';
+import mediaMap from '../data/media-map.json';
+export function getStaticPaths() {
+  return [...samples.map(p => ({...p, kind:'post'})), ...pages.map(p => ({...p, path:p.link.replace('https://gaurabb.com',''), html:p.content, kind:'page'}))]
+    .map(p => ({params: {path:p.path.split('/').filter(Boolean).join('/')}, props: {entry:p}}));
+}
+const { entry } = Astro.props;
+const plainTitle = entry.title.replace(/&nbsp;/g,' ').replace(/&#8211;/g,'–').replace(/&#8217;/g,'’');
+const localize = (value) => Object.entries(mediaMap).reduce((text, [url, asset]) => text.split(url).join(asset.path), value);
+const html = localize(entry.html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<h1(\s|>)/gi,'<h2$1').replace(/<\/h1>/gi,'</h2>');
+---
+<Site title={plainTitle + ' | Gaurab Bhattacharjee'} canonical={entry.link || entry.source}>
+  <article class="reading">
+    <a class="back" href="/random-thoughtz/">← Random Thoughtz</a>
+    <p class="eyebrow">{entry.kind === 'post' ? 'Archive / Article' : 'Legacy page'}</p>
+    <h1 set:html={entry.title} />
+    {entry.kind === 'post' && <p class="byline"><time datetime={entry.date}>{entry.date.slice(0,10)}</time> · Gaurab Bhattacharjee</p>}
+    {entry.id === 911 && <figure class="featured">
+      <img src={mediaMap['https://gbhat.wordpress.com/wp-content/uploads/2026/01/pexels-photo-8438918.jpeg']?.path || 'https://gbhat.wordpress.com/wp-content/uploads/2026/01/pexels-photo-8438918.jpeg'} alt="An older man looking at a chessboard" />
+      <figcaption>Photo by <a href="https://www.pexels.com/photo/elderly-man-thinking-while-looking-at-a-chessboard-8438918/">Pavel Danilyuk on Pexels</a>.</figcaption>
+    </figure>}
+    <div class="prose" set:html={html} />
+    <div class="endnote"><a href="/random-thoughtz/">Browse Random Thoughtz →</a></div>
+  </article>
+</Site>
