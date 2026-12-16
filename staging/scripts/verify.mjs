@@ -1,15 +1,60 @@
 import { readFile, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { posts } from '../src/data/posts.mjs';
 const root = path.resolve('dist');
 const samples = JSON.parse(await readFile('src/data/samples.json','utf8'));
 const pages = JSON.parse(await readFile('src/data/pages.json','utf8'));
-const expected = ['/', '/random-thoughtz/', '/feed/', ...samples.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
+const inventory = JSON.parse(await readFile('src/data/inventory.json','utf8'));
+const sourcePosts = JSON.parse(await readFile('src/data/wordpress-posts.json','utf8'));
+const taxonomies = JSON.parse(await readFile('src/data/taxonomies.json','utf8'));
+const expectedPosts = inventory.filter(p => p.kind === 'post');
+assert.equal(posts.length, 86, 'Expected all 86 published posts');
+assert.equal(pages.length, 3, 'Expected all three legacy pages');
+assert.equal(new Set(posts.map(p => p.id)).size, 86, 'Duplicate post IDs');
+assert.equal(new Set(posts.map(p => p.path)).size, 86, 'Duplicate post paths');
+assert.deepEqual(posts.map(p => p.id).sort((a,b)=>a-b), expectedPosts.map(p=>p.id).sort((a,b)=>a-b));
+for (const post of posts) {
+  const original = expectedPosts.find(p => p.id === post.id);
+  const source = sourcePosts.find(p => p.id === post.id);
+  assert.equal(source.status, 'publish');
+  assert.equal(source.type, 'post');
+  assert.equal(post.path, original.path, `Changed path for ${post.id}`);
+  assert.equal(post.source, original.link, `Changed source URL for ${post.id}`);
+  assert.equal(post.date, original.date, `Changed date for ${post.id}`);
+  assert.equal(post.dateGmt, source.date_gmt, `Changed UTC date for ${post.id}`);
+  assert.equal(post.title, source.title, `Changed title for ${post.id}`);
+  assert.equal(post.html, source.content, `Changed body for ${post.id}`);
+  assert(post.html.trim(), `Empty body for ${post.id}`);
+  assert(/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(post.path), `Invalid dated path for ${post.id}`);
+  for (const taxonomy of ['categories', 'tags']) {
+    assert.deepEqual(post[taxonomy], source[taxonomy]);
+    for (const id of post[taxonomy]) assert(taxonomies[taxonomy].some(term => term.id === id), `Missing ${taxonomy} term ${id}`);
+  }
+}
+for (const page of pages) {
+  assert.equal(page.link, inventory.find(p => p.kind === 'page' && p.id === page.id)?.link);
+}
+const expected = ['/', '/random-thoughtz/', '/feed/', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
+assert.equal(new Set(expected).size, expected.length, 'Colliding routes');
 async function existsRoute(route) {
   const file = path.extname(route) ? path.join(root, route) : path.join(root, route, 'index.html');
   try { return (await stat(file)).isFile(); } catch { return false; }
 }
 for (const route of expected) assert(await existsRoute(route), 'Missing route ' + route);
+const archive = await readFile('dist/random-thoughtz/index.html', 'utf8');
+const archiveLinks = [...archive.matchAll(/<a\b[^>]*class="archive-item"[^>]*href="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(archiveLinks, posts.map(p => p.path), 'Archive must link to each local post exactly once in date order');
+assert(!archive.includes('Preview includes two migrated posts'), 'Outdated archive preview wording');
+assert(archive.includes('Full RSS migration is still pending'), 'Missing partial RSS notice');
+for (const post of posts) {
+  const html = await readFile(path.join(root, post.path, 'index.html'), 'utf8');
+  assert(html.includes(`datetime="${post.date}"`), `Missing publication date for ${post.id}`);
+  assert(html.includes(`href="${post.source}"`), `Missing canonical URL for ${post.id}`);
+  // The renderer only demotes body H1 headings for the surrounding article H1.
+  const body = post.html.replace(/<h1(\s|>)/gi, '<h2$1').replace(/<\/h1>/gi, '</h2>');
+  assert(html.includes(body), `Incomplete rendered body for ${post.id}`);
+}
 const feed = await readFile('dist/feed/index.html','utf8');
 assert(feed.includes('<rss version="2.0"'), 'Missing RSS root');
 assert.equal((feed.match(/<item>/g)||[]).length, samples.length);
@@ -23,7 +68,7 @@ async function walk(dir) {
       const html = await readFile(full,'utf8');
       for (const match of html.matchAll(/\bhref="([^"]+)"/g)) {
         const href = match[1].replace(/&amp;/g,'&');
-        if (!href.startsWith('/')) continue;
+        if (!href.startsWith('/') || href.startsWith('//')) continue;
         const target = href.split(/[?#]/)[0];
         if (!target) continue;
         assert(await existsRoute(target), 'Broken local link ' + target + ' in ' + full);
@@ -33,4 +78,4 @@ async function walk(dir) {
   }
 }
 await walk(root);
-console.log('Verified ' + expected.length + ' routes, ' + checked + ' local links and ' + samples.length + ' RSS items.');
+console.log('Verified ' + posts.length + ' articles, ' + pages.length + ' legacy pages, ' + archiveLinks.length + ' local archive entries, ' + expected.length + ' routes and ' + checked + ' local links. RSS remains a ' + samples.length + '-item preview.');

@@ -1,0 +1,98 @@
+{
+  "source_site_id": 23997990,
+  "source_method": "Connected WordPress posts list (86 posts, one page) and individual posts get (context=view)",
+  "retrieved_on": "2026-12-16",
+  "post_count": 86,
+  "inaccessible_posts": [],
+  "inventory_mismatches": [],
+  "date_range": [
+    "2009-07-29T01:44:00",
+    "2026-01-01T12:48:00"
+  ],
+  "unique_media_and_embed_urls": 220,
+  "media_url_hosts": {
+    "gbhat.wordpress.com": 173,
+    "go.microsoft.com": 1,
+    "i0.wp.com": 23,
+    "lh3.ggpht.com": 4,
+    "lh4.ggpht.com": 7,
+    "lh5.ggpht.com": 5,
+    "lh6.ggpht.com": 5,
+    "www.youtube.com": 2
+  },
+  "http_media_url_count": 62,
+  "image_element_count": 93,
+  "format_review_post_ids": {
+    "font": [
+      26,
+      176,
+      180,
+      181,
+      182,
+      183,
+      184,
+      187,
+      193,
+      359
+    ],
+    "h1": [
+      911
+    ],
+    "http_media_references": [
+      170,
+      172,
+      174,
+      175,
+      177,
+      188,
+      206,
+      210,
+      211,
+      213,
+      214,
+      215,
+      241,
+      243,
+      301,
+      323,
+      359,
+      442,
+      446,
+      460,
+      694
+    ],
+    "iframe": [
+      303,
+      309
+    ],
+    "images_without_descriptive_alt": [
+      26,
+      214,
+      215
+    ],
+    "pre": [
+      190,
+      191,
+      548,
+      712,
+      752,
+      766,
+      799
+    ],
+    "table": [
+      173,
+      176,
+      185,
+      195,
+      211,
+      295,
+      359,
+      470,
+      474,
+      495,
+      591,
+      607
+    ]
+  },
+  "external_media_availability_checked": false
+}

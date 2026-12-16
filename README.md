@@ -2,7 +2,9 @@
 
 ## Review the preview
 
-Open preview/index.html in a browser. This portable copy includes the portfolio, archive, two articles and legacy pages. The original featured image and two legacy page images still depend on WordPress.com. The archive links to live WordPress for the 84 posts not yet migrated.
+The Astro source now includes the portfolio, all 86 WordPress articles and the three legacy pages. The archive links to local articles at their original dated URLs. Media remains remote pending Phase 2.3, and `/feed/` remains a two-item preview pending the separate RSS migration.
+
+Use the Astro server below to review the current migration. Any existing `preview/` copy may be older and has deliberately been left untouched to preserve local edits. After preserving those edits, `npm run export-preview` from `staging/` regenerates the portable copy from the latest build and replaces the entire `preview/` directory.
 
 For the actual Astro routes, use Node 22.23.4 or newer.
 
@@ -21,6 +23,11 @@ The local preview serves at http://127.0.0.1:4321/. A local server could not be 
 - migration/inventory/ — content URL and media inventories
 - migration/README.md — findings, dependencies and cutover checklist
 - migration/fetch-media.mjs — optional media downloader for a network-enabled environment
+- staging/src/data/wordpress-posts.json — full published content and metadata retrieved from site 23997990
+- staging/src/data/posts.mjs — combines the snapshot with the two preserved samples for article routes
+- staging/src/data/taxonomies.json — category and tag names, slugs and IDs
+- migration/phase-2.2-report.md — migration results, validation and media follow-up
+- migration/audit-posts.py — offline inventory reconciliation and media reference report generation
 
 From the project root, run node migration/fetch-media.mjs for the recent article's featured image, or add --all for all source URLs. Review the resulting media map and failures, rebuild, and inspect all embedded links. The downloader does not handle missing attachment URLs.
 

@@ -1,8 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
-import inventory from '../data/inventory.json';
-const writing = [911, 889, 876].map(id => inventory.find(p => p.id === id)).filter(Boolean);
-const migrated = new Set([911, 699]);
+import { posts } from '../data/posts.mjs';
+const writing = [911, 889, 876].map(id => posts.find(p => p.id === id)).filter(Boolean);
 ---
 <Site title="Gaurab Bhattacharjee | Cybersecurity Leadership" description="Gaurab Bhattacharjee is a Melbourne-based cybersecurity leader focused on enterprise risk, operational resilience, governance and assurance.">
   <section class="shell hero executive-hero">
@@ -55,7 +54,7 @@ const migrated = new Set([911, 699]);
   <section class="shell writing-feature">
     <p class="eyebrow">03 / Writing</p>
     <div class="feature-row"><div><h2>Random Thoughtz</h2><p>Selected writing on security leadership, product security and AI.</p></div><a class="button secondary" href="/random-thoughtz/">Browse the archive →</a></div>
-    {writing.map(p => p && <a class="article-strip" href={migrated.has(p.id) ? p.path : p.link}><span class="tag">{p.date.slice(0,4)}</span><strong set:html={p.title} /><span aria-hidden="true">↗</span></a>)}
+    {writing.map(p => p && <a class="article-strip" href={p.path}><span class="tag">{p.date.slice(0,4)}</span><strong set:html={p.title} /><span aria-hidden="true">→</span></a>)}
   </section>
   <section id="about" class="section-wrap"><div class="shell about"><p class="eyebrow">04 / About</p><h2>Connect</h2><p>I’m a Melbourne-based cybersecurity leader with experience across enterprise security, financial services and digital platforms. My focus is on translating cyber risk into sound business decisions and building teams that can execute them.</p><a class="text-link" href="https://www.linkedin.com/in/gaurabb/">Connect on LinkedIn ↗</a></div></section>
 </Site>
