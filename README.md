@@ -1,21 +1,38 @@
 # Gaurab Bhattacharjee — portfolio migration
 
-## Review the preview
+## One working copy
 
-The Astro source includes the portfolio, all 86 WordPress articles and the three legacy pages. The archive links to local articles at their original dated URLs. `/feed/` contains the ten newest published articles, with original WordPress GUIDs and publication timestamps. Media remains remote pending Phase 2.3.
+Edit only the source in this repository. The homepage is **`staging/src/pages/index.astro`**.
+Shared navigation and branding live in `staging/src/layouts/Site.astro`, styles in
+`staging/src/styles/site.css`, and article bodies in `staging/posts/`.
 
-Use the Astro server below to review the current migration. Any existing `preview/` copy may be older and has deliberately been left untouched to preserve local edits. After preserving those edits, `npm run export-preview` from `staging/` regenerates the portable copy from the latest build and replaces the entire `preview/` directory.
+For live preview, use Node 22.23.4 or newer and run:
 
-For the actual Astro routes, use Node 22.23.4 or newer.
+```sh
+cd staging
+npm install
+npm run dev
+```
 
-    cd staging
-    npm install
-    npm run build
-    npm run verify
-    npm test
-    npm run preview
+Open the localhost URL printed by Astro. Saving source files refreshes the page.
+Cloudflare builds this same source from Git; it deploys the generated `staging/dist/` output.
+The directory name `staging` does not mean a separate copy of the homepage.
 
-The local preview serves at http://127.0.0.1:4321/. `npm test` starts temporary local Node and Cloudflare servers; it needs permission to bind localhost ports but does not deploy. Static artifacts and local previews remain noindex.
+Do not edit `preview/index.html`, `staging/dist/index.html`, or copies under
+`Documents/ChatGPT/`. They are generated snapshots, not deployment sources.
+Existing preview folders are retained to avoid deleting local work. `export-preview`
+is only for creating a disposable offline snapshot, never for editing the site.
+
+Before committing changes:
+
+```sh
+npm run build
+npm run verify
+npm test
+```
+
+The site includes all 86 WordPress articles, three legacy pages and the ten-item RSS
+feed. Local previews remain noindex; the Worker applies the production indexing policy.
 
 ## Files
 
