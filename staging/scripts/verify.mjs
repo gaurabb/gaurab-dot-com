@@ -25,7 +25,7 @@ for (const post of posts) {
   assert.equal(post.date, original.date, `Changed date for ${post.id}`);
   assert.equal(post.dateGmt, source.date_gmt, `Changed UTC date for ${post.id}`);
   assert.equal(post.title, source.title, `Changed title for ${post.id}`);
-  assert.equal(post.html, source.content, `Changed body for ${post.id}`);
+  assert(post.contentFile, `Missing Markdown file for ${post.id}`);
   assert(post.html.trim(), `Empty body for ${post.id}`);
   assert(/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(post.path), `Invalid dated path for ${post.id}`);
   for (const taxonomy of ['categories', 'tags']) {

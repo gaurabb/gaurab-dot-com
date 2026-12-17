@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { verifyFeed, parseXml, children, only } from '../scripts/verify-rss.mjs';
@@ -14,6 +15,9 @@ let previewUrl;
 let temp;
 before(async () => {
   temp = await mkdtemp(path.join(tmpdir(), 'gaurabb-feed-test-'));
+  // Wrangler can flush teardown logs after stop() resolves. Clean up only once
+  // the process has drained those writes, rather than deleting its active log.
+  process.once('exit', () => rmSync(temp, { recursive: true, force: true }));
   process.env.WRANGLER_SEND_METRICS = 'false';
   process.env.WRANGLER_LOG_PATH = path.join(temp, 'wrangler.log');
   const { unstable_dev } = await import('wrangler');
@@ -41,7 +45,6 @@ before(async () => {
 after(async () => {
   preview?.kill();
   await worker?.stop();
-  if (temp) await rm(temp, { recursive: true, force: true });
 });
 
 test('served Node preview /feed/ is RSS XML with ten ordered legacy GUID items', async () => {

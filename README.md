@@ -19,6 +19,8 @@ The local preview serves at http://127.0.0.1:4321/. `npm test` starts temporary 
 
 ## Files
 
+For article body edits, use Markdown files in **`staging/posts/`**. The foundations article is in `876-building-strong-security-foundations.md`. All 86 published posts have a file named `<post-id>-<slug>.md`; open the matching file directly without copying JSON. See [the editing guide](staging/posts/README.md). Saving a post file updates the Astro development preview; the same content is used in RSS.
+
 - staging/ — Astro source, static build configuration, verification and preview scripts
 - preview/ — portable browser review copy, generated with npm run export-preview from staging
 - migration/inventory/ — content URL and media inventories

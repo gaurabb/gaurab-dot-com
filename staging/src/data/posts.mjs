@@ -1,10 +1,23 @@
 import wordpressPosts from './wordpress-posts.json' with { type: 'json' };
 import samples from './samples.json' with { type: 'json' };
+import { readFileSync, readdirSync } from 'node:fs';
+import { compilePostFiles } from './post-markdown.mjs';
 
-// Keep the original samples authoritative; archive and RSS share this collection.
-// The source snapshot supplies their taxonomy metadata and all other articles.
+const published = wordpressPosts.filter(post => post.status === 'publish' && post.type === 'post');
+// Vite's raw imports track Markdown edits for Astro's dev-server reloads.
+// The filesystem branch lets the existing Node verification scripts use exactly
+// the same collection without requiring an Astro/Vite runtime.
+const files = import.meta.env
+  ? import.meta.glob('../../posts/[0-9]*.md', { eager: true, query: '?raw', import: 'default' })
+  : Object.fromEntries(readdirSync(new URL('../../posts/', import.meta.url))
+    .filter(name => /^\d.*\.md$/.test(name))
+    .map(name => [name, readFileSync(new URL('../../posts/' + name, import.meta.url), 'utf8')]));
+const editedBodies = compilePostFiles(files, new Set(published.map(post => post.id)));
+
+// Metadata stays in the migration snapshot. An optional Markdown file overrides
+// only the body, for both the dated article route and the production RSS feed.
 const sampleById = new Map(samples.map(post => [post.id, post]));
-export const posts = wordpressPosts.filter(post => post.status === 'publish' && post.type === 'post').map(post => ({
+export const posts = published.map(post => ({
   id: post.id,
   title: post.title,
   date: post.date,
@@ -18,6 +31,7 @@ export const posts = wordpressPosts.filter(post => post.status === 'publish' && 
   categories: post.categories,
   tags: post.tags,
   ...sampleById.get(post.id),
+  ...editedBodies.get(post.id),
 })).sort((a, b) => b.date.localeCompare(a.date));
 
 if (new Set(posts.map(post => post.id)).size !== posts.length ||

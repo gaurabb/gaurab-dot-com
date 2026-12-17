@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import sax from 'sax';
 import sourcePosts from '../src/data/wordpress-posts.json' with { type: 'json' };
 import legacy from '../../migration/inventory/wordpress-guid-source.json' with { type: 'json' };
+import { posts } from '../src/data/posts.mjs';
 
 export function parseXml(xml) {
   const parser = sax.parser(true, { trim: false, normalize: false, strictEntities: true });
@@ -58,7 +59,7 @@ export function verifyFeed(xml) {
     assert.equal(guid.attributes.isPermaLink, original ? 'false' : 'true');
     assert(!seen.has(guid.text), `Duplicate GUID for ${post.id}`);
     seen.add(guid.text);
-    assert.equal(only(item, 'description').text, post.content, `Full feed body for ${post.id}`);
+    assert.equal(only(item, 'description').text, posts.find(article => article.id === post.id).html, `Current full feed body for ${post.id}`);
     assert(only(item, 'title').text);
   });
   return items.length;

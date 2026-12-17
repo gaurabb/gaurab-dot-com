@@ -35,4 +35,6 @@ async function walk(dir) {
 }
 await walk(dist);
 try { await cp(path.join(dist,'media'),path.join(out,'media'),{recursive:true}); } catch {}
+await cp(path.join(dist,'brand'),path.join(out,'brand'),{recursive:true});
+await cp(path.join(dist,'favicon.ico'),path.join(out,'favicon.ico'));
 console.log('Portable preview: ' + path.join(out,'index.html'));

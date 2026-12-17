@@ -12,13 +12,17 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, 'https://gaurabb.c
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Random Thoughtz" href="/feed/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-white-32x32.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/favicon-white-180x180.png" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Gaurab Bhattacharjee home"><span class="brand-mark">GB</span><span>Gaurab Bhattacharjee</span></a>
+        <a class="brand" href="/" aria-label="Gaurab Bhattacharjee home"><img class="brand-logo" src="/brand/logo-transparent-600x160.png" width="300" height="80" alt="Gaurab Bhattacharjee" /></a>
         <nav aria-label="Main navigation">
           <a href="/#work">Experience</a>
           <a href="/random-thoughtz/">Writing</a>

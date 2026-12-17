@@ -8,3 +8,5 @@ preview/
 !.env.example
 *.log
 .wrangler/
+gaurabb-brand-assets.zip
+gaurabb-brand-assets
