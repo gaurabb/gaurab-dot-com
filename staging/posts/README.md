@@ -60,3 +60,13 @@ with `status: "publish"`, `type: "post"`, categories and tags. Write the body in
 canonical URL as their RSS GUID; never change that URL after publishing.
 The archive, RSS, sitemap and production indexing policy include published new
 posts automatically. Homepage selections are in `src/pages/index.astro`.
+
+## Social link previews
+
+Article social descriptions prefer the metadata `summary`, then the imported
+`excerpt`, then a plain-text body excerpt. Descriptions under 100 characters fall
+back to the next source. These values do not change the visible article body.
+For new articles, optionally set `socialImage` in `src/data/new-posts.json` to a
+public HTTPS image URL or a root-relative asset path such as `/brand/custom.png`.
+Relative asset paths become absolute URLs on `https://gaurabb.com`; without an
+override, all pages use `/brand/social-card.png`.

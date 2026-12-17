@@ -21,6 +21,9 @@ const sampleById = new Map(samples.map(post => [post.id, post]));
 export const posts = published.map(post => ({
   id: post.id,
   title: post.title,
+  summary: post.summary,
+  excerpt: post.excerpt,
+  socialImage: post.socialImage,
   date: post.date,
   dateGmt: post.date_gmt,
   path: new URL(post.link).pathname,

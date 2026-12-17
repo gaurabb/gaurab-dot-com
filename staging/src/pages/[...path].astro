@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import { posts } from '../data/posts.mjs';
 import pages from '../data/pages.json';
 import mediaMap from '../data/media-map.json';
+import { articleDescription } from '../data/social.mjs';
 import { plainTitle } from '../data/title.mjs';
 export function getStaticPaths() {
   return [...posts.map(p => ({...p, kind:'post'})), ...pages.map(p => ({...p, path:p.link.replace('https://gaurabb.com',''), html:p.content, kind:'page'}))]
@@ -12,7 +13,10 @@ const { entry } = Astro.props;
 const localize = (value) => Object.entries(mediaMap).reduce((text, [url, asset]) => text.split(url).join(asset.path), value);
 const html = localize(entry.html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<h1(\s|>)/gi,'<h2$1').replace(/<\/h1>/gi,'</h2>');
 ---
-<Site title={plainTitle(entry.title) + ' | Gaurab Bhattacharjee'} canonical={entry.link || entry.source}>
+<Site title={plainTitle(entry.title) + ' | Gaurab Bhattacharjee'} canonical={entry.link || entry.source}
+  socialTitle={plainTitle(entry.title)}
+  socialDescription={entry.kind === 'post' ? articleDescription(entry) : undefined}
+  socialImage={entry.socialImage}>
   <article class="reading">
     <a class="back" href="/random-thoughtz/">← Random Thoughtz</a>
     <p class="eyebrow">{entry.kind === 'post' ? 'Archive / Article' : 'Legacy page'}</p>
