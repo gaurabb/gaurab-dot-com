@@ -65,7 +65,7 @@ test('RSS verifier rejects duplicate GUIDs and changed historical identifiers', 
   const firstGuid = xml.match(/<guid\b[^>]*>[\s\S]*?<\/guid>/)[0];
   assert.throws(() => verifyFeed(xml.replace(firstGuid, firstGuid + firstGuid)), /exactly one guid/);
   assert.throws(() => verifyFeed(xml.replace(firstGuid, '<guid isPermaLink="true">https://example.com/changed/</guid>')), /Legacy GUID/);
-  assert.equal(guidFor(feedPosts[0]).isPermaLink, false);
+  assert.equal(guidFor(feedPosts.find(post => post.id === 911)).isPermaLink, false);
   const unknown = { id: -1, source: 'https://gaurabb.com/2026/12/17/new-post/' };
   assert.deepEqual(guidFor(unknown), { value: unknown.source, isPermaLink: true, source: 'canonical-fallback' });
 });
@@ -83,7 +83,7 @@ test('Cloudflare local runtime serves public RSS at the same URL and with the ri
   }
 });
 
-test('all 91 public HTML pages have production canonicals and no production noindex', async () => {
+test('all public HTML pages have production canonicals and no production noindex', async () => {
   for (const route of publicPaths) {
     const response = await worker.fetch(PRODUCTION_ORIGIN + route);
     assert.equal(response.status, 200, route);
@@ -128,7 +128,7 @@ test('production robots allows crawling, preview robots blocks it, sitemap cover
   assert(!urls.includes(PRODUCTION_ORIGIN + '/feed/'));
   const archive = await worker.fetch(PRODUCTION_ORIGIN + '/random-thoughtz/');
   const html = await archive.text();
-  assert.equal((html.match(/class="archive-item"/g) || []).length, 86);
+  assert.equal((html.match(/class="archive-item"/g) || []).length, 87);
   assert(!html.includes('RSS preview') && !html.includes('two sample articles'));
 });
 

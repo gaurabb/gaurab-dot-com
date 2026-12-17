@@ -1,9 +1,10 @@
 import wordpressPosts from './wordpress-posts.json' with { type: 'json' };
+import newPosts from './new-posts.json' with { type: 'json' };
 import samples from './samples.json' with { type: 'json' };
 import { readFileSync, readdirSync } from 'node:fs';
 import { compilePostFiles } from './post-markdown.mjs';
 
-const published = wordpressPosts.filter(post => post.status === 'publish' && post.type === 'post');
+const published = [...wordpressPosts, ...newPosts].filter(post => post.status === 'publish' && post.type === 'post');
 // Vite's raw imports track Markdown edits for Astro's dev-server reloads.
 // The filesystem branch lets the existing Node verification scripts use exactly
 // the same collection without requiring an Astro/Vite runtime.
@@ -14,8 +15,8 @@ const files = import.meta.env
     .map(name => [name, readFileSync(new URL('../../posts/' + name, import.meta.url), 'utf8')]));
 const editedBodies = compilePostFiles(files, new Set(published.map(post => post.id)));
 
-// Metadata stays in the migration snapshot. An optional Markdown file overrides
-// only the body, for both the dated article route and the production RSS feed.
+// Legacy metadata stays in the migration snapshot; new-posts.json holds authored
+// posts. Both use Markdown bodies for article routes and the RSS feed.
 const sampleById = new Map(samples.map(post => [post.id, post]));
 export const posts = published.map(post => ({
   id: post.id,
@@ -36,7 +37,7 @@ export const posts = published.map(post => ({
 
 if (new Set(posts.map(post => post.id)).size !== posts.length ||
     new Set(posts.map(post => post.path)).size !== posts.length) {
-  throw new Error('Duplicate article IDs or routes in the WordPress snapshot');
+  throw new Error('Duplicate article IDs or routes in the published collection');
 }
 for (const sample of samples) {
   if (!posts.some(post => post.id === sample.id)) {

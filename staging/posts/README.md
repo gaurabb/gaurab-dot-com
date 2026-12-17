@@ -49,3 +49,14 @@ file to regenerate it unless you intend to discard your edits.
 Before publishing, run `npm run build`, `npm run verify` and `npm test`.
 Commit and push the Markdown file with the source code. Changes in `preview/`
 and `dist/` are generated output and are not the article source.
+
+## New posts after WordPress
+
+New article metadata is stored in `staging/src/data/new-posts.json`; keep the
+WordPress migration snapshots unchanged. Add a unique local numeric ID (starting
+at 1000001), title, slug, dated HTTPS link, publication date and UTC `date_gmt`,
+with `status: "publish"`, `type: "post"`, categories and tags. Write the body in
+`<id>-<slug>.md` here. Local IDs are not WordPress source IDs. New posts use their
+canonical URL as their RSS GUID; never change that URL after publishing.
+The archive, RSS, sitemap and production indexing policy include published new
+posts automatically. Homepage selections are in `src/pages/index.astro`.

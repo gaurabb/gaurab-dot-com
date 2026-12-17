@@ -9,15 +9,17 @@ const pages = JSON.parse(await readFile('src/data/pages.json','utf8'));
 const inventory = JSON.parse(await readFile('src/data/inventory.json','utf8'));
 const sourcePosts = JSON.parse(await readFile('src/data/wordpress-posts.json','utf8'));
 const taxonomies = JSON.parse(await readFile('src/data/taxonomies.json','utf8'));
-const expectedPosts = inventory.filter(p => p.kind === 'post');
-assert.equal(posts.length, 86, 'Expected all 86 published posts');
+const newPosts = JSON.parse(await readFile('src/data/new-posts.json', 'utf8')).filter(p => p.status === 'publish' && p.type === 'post');
+const expectedPosts = [...inventory.filter(p => p.kind === 'post'), ...newPosts.map(p => ({...p, path: new URL(p.link).pathname}))];
+assert.equal(sourcePosts.filter(p => p.status === 'publish' && p.type === 'post').length, 86, 'Preserve all migrated posts');
+assert.equal(posts.length, expectedPosts.length, 'Expected all published posts');
 assert.equal(pages.length, 3, 'Expected all three legacy pages');
-assert.equal(new Set(posts.map(p => p.id)).size, 86, 'Duplicate post IDs');
-assert.equal(new Set(posts.map(p => p.path)).size, 86, 'Duplicate post paths');
+assert.equal(new Set(posts.map(p => p.id)).size, expectedPosts.length, 'Duplicate post IDs');
+assert.equal(new Set(posts.map(p => p.path)).size, expectedPosts.length, 'Duplicate post paths');
 assert.deepEqual(posts.map(p => p.id).sort((a,b)=>a-b), expectedPosts.map(p=>p.id).sort((a,b)=>a-b));
 for (const post of posts) {
   const original = expectedPosts.find(p => p.id === post.id);
-  const source = sourcePosts.find(p => p.id === post.id);
+  const source = [...sourcePosts, ...newPosts].find(p => p.id === post.id);
   assert.equal(source.status, 'publish');
   assert.equal(source.type, 'post');
   assert.equal(post.path, original.path, `Changed path for ${post.id}`);
@@ -90,4 +92,4 @@ async function walk(dir) {
   }
 }
 await walk(root);
-console.log('Verified ' + posts.length + ' articles, ' + pages.length + ' legacy pages, ' + archiveLinks.length + ' local archive entries, ' + expected.length + ' routes and ' + checked + ' local links. RSS: ' + feedCount + ' items with legacy GUIDs. Sitemap: ' + locations.length + ' canonical public URLs.');
+console.log('Verified ' + posts.length + ' articles, ' + pages.length + ' legacy pages, ' + archiveLinks.length + ' local archive entries, ' + expected.length + ' routes and ' + checked + ' local links. RSS: ' + feedCount + ' items with verified GUIDs. Sitemap: ' + locations.length + ' canonical public URLs.');

@@ -33,9 +33,9 @@ test('the article and RSS use the Markdown file without changing its identity', 
 });
 
 
-test('all 86 published articles render their own Markdown file', () => {
-  assert.equal(posts.length, 86);
-  assert.equal(new Set(posts.map(post => post.contentFile)).size, 86);
+test('all published articles render their own Markdown file', () => {
+  assert.equal(posts.length, 87);
+  assert.equal(new Set(posts.map(post => post.contentFile)).size, posts.length);
   for (const post of posts) {
     assert(post.contentFile, `Missing file for ${post.id}`);
     const name = post.contentFile.split('/').at(-1);
@@ -51,4 +51,18 @@ test('HTML conversion retains literal code, numbering, tables and media attribut
   const markdown = htmlToMarkdown(html);
   assert(markdown.includes('**bold**'));
   assert.deepEqual(contentSignature(marked.parse(markdown)), contentSignature(html));
+});
+
+test('new AI infrastructure article leads homepage, archive and RSS with its own canonical GUID', () => {
+  const post = posts.find(post => post.id === 1000001);
+  assert.equal(post.date, '2026-10-05T00:00:00');
+  assert.equal(post.dateGmt, '2026-10-04T13:00:00');
+  assert.equal(posts[0].id, post.id);
+  const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  assert.equal(home.match(/class="article-strip" href="([^"]+)"/)[1], post.path);
+  const item = children(only(parseXml(renderFeed()), 'channel'), 'item')[0];
+  assert.equal(only(item, 'link').text, post.source);
+  assert.equal(only(item, 'guid').text, post.source);
+  assert.equal(only(item, 'guid').attributes.isPermaLink, 'true');
+  assert.equal(only(item, 'pubDate').text, 'Sun, 04 Oct 2026 13:00:00 GMT');
 });

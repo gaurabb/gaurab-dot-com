@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import sax from 'sax';
 import sourcePosts from '../src/data/wordpress-posts.json' with { type: 'json' };
+import newPosts from '../src/data/new-posts.json' with { type: 'json' };
 import legacy from '../../migration/inventory/wordpress-guid-source.json' with { type: 'json' };
 import { posts } from '../src/data/posts.mjs';
 
@@ -41,7 +42,7 @@ export function verifyFeed(xml) {
   assert.deepEqual(only(channel, 'atom:link').attributes, {
     href: 'https://gaurabb.com/feed/', rel: 'self', type: 'application/rss+xml',
   });
-  const expected = sourcePosts.filter(p => p.type === 'post' && p.status === 'publish')
+  const expected = [...sourcePosts, ...newPosts].filter(p => p.type === 'post' && p.status === 'publish')
     .sort((a, b) => Date.parse(b.date_gmt + 'Z') - Date.parse(a.date_gmt + 'Z') || b.id - a.id)
     .slice(0, legacy.itemLimit);
   const items = children(channel, 'item');
