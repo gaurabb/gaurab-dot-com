@@ -10,5 +10,35 @@
     "type": "post",
     "categories": [],
     "tags": []
+  },
+  {
+    "id": 1000002,
+    "title": "Why the Core Tenets of Secure SDLC Still Apply to AI-Driven Software",
+    "slug": "why-the-core-tenets-of-secure-sdlc-still-apply-to-ai-driven-software",
+    "date": "2025-05-18T00:00:00",
+    "date_gmt": "2025-05-18T00:00:00",
+    "date_precision": "day",
+    "date_note": "The source publishes only a date; midnight UTC is a storage convention, not a recovered publication time.",
+    "link": "https://gaurabb.com/2025/05/18/why-the-core-tenets-of-secure-sdlc-still-apply-to-ai-driven-software/",
+    "status": "publish",
+    "type": "post",
+    "categories": [],
+    "tags": [],
+    "author": "Appsec360 Team",
+    "publisher": "AppSec360",
+    "source_url": "https://appsec360.com/blog/why-the-core-tenets-of-secure-sdlc-still-apply-to-ai-driven-software"
+  },
+  {
+    "id": 1000003,
+    "title": "What I’d require before letting coding agents work on sensitive repositories",
+    "slug": "what-id-require-before-letting-coding-agents-work-on-sensitive-repositories",
+    "date": "2026-11-10T00:00:00",
+    "date_gmt": "2026-11-09T13:00:00",
+    "link": "https://gaurabb.com/2026/11/10/what-id-require-before-letting-coding-agents-work-on-sensitive-repositories/",
+    "status": "publish",
+    "type": "post",
+    "categories": [],
+    "tags": [],
+    "author": "Gaurab Bhattacharjee"
   }
 ]

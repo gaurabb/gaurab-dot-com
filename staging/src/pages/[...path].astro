@@ -21,7 +21,7 @@ const html = localize(entry.html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,
     <a class="back" href="/random-thoughtz/">← Random Thoughtz</a>
     <p class="eyebrow">{entry.kind === 'post' ? 'Archive / Article' : 'Legacy page'}</p>
     <h1 set:html={entry.title} />
-    {entry.kind === 'post' && <p class="byline"><time datetime={entry.date}>{entry.date.slice(0,10)}</time> · Gaurab Bhattacharjee</p>}
+    {entry.kind === 'post' && <p class="byline"><time datetime={entry.date}>{entry.date.slice(0,10)}</time> · {entry.author || 'Gaurab Bhattacharjee'}</p>}
     {entry.id === 911 && <figure class="featured">
       <img src={mediaMap['https://gbhat.wordpress.com/wp-content/uploads/2026/01/pexels-photo-8438918.jpeg']?.path || 'https://gbhat.wordpress.com/wp-content/uploads/2026/01/pexels-photo-8438918.jpeg'} alt="An older man looking at a chessboard" />
       <figcaption>Photo by <a href="https://www.pexels.com/photo/elderly-man-thinking-while-looking-at-a-chessboard-8438918/">Pavel Danilyuk on Pexels</a>.</figcaption>

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { compilePostFiles } from '../src/data/post-markdown.mjs';
+import newPosts from '../src/data/new-posts.json' with { type: 'json' };
 import { posts } from '../src/data/posts.mjs';
 import { renderFeed } from '../src/data/feed.mjs';
 import { parseXml, children, only } from '../scripts/verify-rss.mjs';
@@ -34,7 +35,7 @@ test('the article and RSS use the Markdown file without changing its identity', 
 
 
 test('all published articles render their own Markdown file', () => {
-  assert.equal(posts.length, 87);
+  assert.equal(posts.length, 86 + newPosts.filter(p => p.status === 'publish' && p.type === 'post').length);
   assert.equal(new Set(posts.map(post => post.contentFile)).size, posts.length);
   for (const post of posts) {
     assert(post.contentFile, `Missing file for ${post.id}`);
@@ -53,14 +54,13 @@ test('HTML conversion retains literal code, numbering, tables and media attribut
   assert.deepEqual(contentSignature(marked.parse(markdown)), contentSignature(html));
 });
 
-test('new AI infrastructure article leads homepage, archive and RSS with its own canonical GUID', () => {
+test('AI infrastructure article remains featured and retains its canonical RSS GUID', () => {
   const post = posts.find(post => post.id === 1000001);
   assert.equal(post.date, '2026-10-05T00:00:00');
   assert.equal(post.dateGmt, '2026-10-04T13:00:00');
-  assert.equal(posts[0].id, post.id);
   const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   assert.equal(home.match(/class="article-strip" href="([^"]+)"/)[1], post.path);
-  const item = children(only(parseXml(renderFeed()), 'channel'), 'item')[0];
+  const item = children(only(parseXml(renderFeed()), 'channel'), 'item').find(item => only(item, 'link').text === post.source);
   assert.equal(only(item, 'link').text, post.source);
   assert.equal(only(item, 'guid').text, post.source);
   assert.equal(only(item, 'guid').attributes.isPermaLink, 'true');

@@ -21,6 +21,9 @@ const sampleById = new Map(samples.map(post => [post.id, post]));
 export const posts = published.map(post => ({
   id: post.id,
   title: post.title,
+  author: typeof post.author === 'string' ? post.author : undefined,
+  sourceUrl: post.source_url,
+  publisher: post.publisher,
   summary: post.summary,
   excerpt: post.excerpt,
   socialImage: post.socialImage,

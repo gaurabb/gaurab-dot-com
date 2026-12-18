@@ -175,3 +175,16 @@ h3 { font-size: 1.6rem; margin-bottom: 12px; }
   padding-top:1rem;
   font-weight:600
 }
+
+/* This article's comparison table retains readable columns on small screens. */
+.prose .sdlc-table-scroll { overflow-x: auto; margin-block: 24px; border: 1px solid var(--line); border-radius: 10px; }
+.prose .sdlc-table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.prose .sdlc-comparison { display: table; width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: .95rem; line-height: 1.55; overflow-wrap: normal; }
+.prose .sdlc-comparison th, .prose .sdlc-comparison td { padding: 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose .sdlc-comparison thead th { background: var(--dark); color: white; font-weight: 650; }
+.prose .sdlc-comparison th:first-child { width: 25%; }
+.prose .sdlc-comparison th:nth-child(2) { width: 33%; }
+.prose .sdlc-comparison tbody th { font-weight: 650; }
+.prose .sdlc-comparison tbody tr:nth-child(even) { background: #eff1ea; }
+.prose .sdlc-comparison tbody tr:last-child > * { border-bottom: 0; }
+.prose .sdlc-comparison p { margin: 0; }

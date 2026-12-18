@@ -6,6 +6,7 @@ import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { verifyFeed, parseXml, children, only } from '../scripts/verify-rss.mjs';
+import { posts } from '../src/data/posts.mjs';
 import { guidFor, feedPosts } from '../src/data/feed.mjs';
 import { publicPaths, PRODUCTION_ORIGIN } from '../src/data/public-routes.mjs';
 
@@ -128,7 +129,7 @@ test('production robots allows crawling, preview robots blocks it, sitemap cover
   assert(!urls.includes(PRODUCTION_ORIGIN + '/feed/'));
   const archive = await worker.fetch(PRODUCTION_ORIGIN + '/random-thoughtz/');
   const html = await archive.text();
-  assert.equal((html.match(/class="archive-item"/g) || []).length, 87);
+  assert.equal((html.match(/class="archive-item"/g) || []).length, posts.length);
   assert(!html.includes('RSS preview') && !html.includes('two sample articles'));
 });
 
