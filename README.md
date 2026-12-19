@@ -69,3 +69,7 @@ The Worker removes staging robots metadata and the `X-Robots-Tag` only for succe
 Static Pages/direct-file hosting will retain staging noindex: production indexing now depends on the Worker entrypoint. Local runtime tests verify this behavior, but Cloudflare zone-level rules and managed robots modifications must be checked again after an explicitly authorized deployment. See the RSS/indexing report for the current live findings; these changes have not been deployed.
 
 No DNS, domain registration, WordPress settings, subscriptions or billing have been changed.
+
+The homepage writing section automatically shows the four newest published articles
+by publication date. Adding post metadata, Markdown and its primary topic is enough;
+there is no separate homepage list to maintain.

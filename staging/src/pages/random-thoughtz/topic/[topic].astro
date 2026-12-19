@@ -1,0 +1,9 @@
+---
+import ThoughtzArchive from '../../../components/ThoughtzArchive.astro';
+import { topics } from '../../../data/topics.mjs';
+export function getStaticPaths() {
+  return topics.map(topic => ({ params: { topic: topic.id }, props: { topicId: topic.id } }));
+}
+const { topicId } = Astro.props;
+---
+<ThoughtzArchive topicId={topicId} />

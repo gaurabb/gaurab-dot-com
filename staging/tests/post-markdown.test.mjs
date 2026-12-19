@@ -54,12 +54,10 @@ test('HTML conversion retains literal code, numbering, tables and media attribut
   assert.deepEqual(contentSignature(marked.parse(markdown)), contentSignature(html));
 });
 
-test('AI infrastructure article remains featured and retains its canonical RSS GUID', () => {
+test('AI infrastructure article retains its canonical RSS GUID', () => {
   const post = posts.find(post => post.id === 1000001);
   assert.equal(post.date, '2026-10-05T00:00:00');
   assert.equal(post.dateGmt, '2026-10-04T13:00:00');
-  const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-  assert([...home.matchAll(/class="article-strip" href="([^"]+)"/g)].some(match => match[1] === post.path));
   const item = children(only(parseXml(renderFeed()), 'channel'), 'item').find(item => only(item, 'link').text === post.source);
   assert.equal(only(item, 'link').text, post.source);
   assert.equal(only(item, 'guid').text, post.source);

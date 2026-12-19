@@ -1,9 +1,11 @@
+import { topicPaths, validateTopics } from '../src/data/topics.mjs';
 import { readFile, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { posts } from '../src/data/posts.mjs';
 import { verifyFeed, parseXml, children, only } from './verify-rss.mjs';
 import { publicPaths, PRODUCTION_ORIGIN } from '../src/data/public-routes.mjs';
+validateTopics(posts);
 const root = path.resolve('dist');
 const pages = JSON.parse(await readFile('src/data/pages.json','utf8'));
 const inventory = JSON.parse(await readFile('src/data/inventory.json','utf8'));
@@ -38,7 +40,7 @@ for (const post of posts) {
 for (const page of pages) {
   assert.equal(page.link, inventory.find(p => p.kind === 'page' && p.id === page.id)?.link);
 }
-const expected = ['/', '/random-thoughtz/', '/feed/', '/sitemap.xml', '/robots.txt', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
+const expected = ['/', '/random-thoughtz/', ...topicPaths, '/feed/', '/sitemap.xml', '/robots.txt', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)];
 assert.equal(new Set(expected).size, expected.length, 'Colliding routes');
 async function existsRoute(route) {
   const file = path.extname(route) ? path.join(root, route) : path.join(root, route, 'index.html');
@@ -60,7 +62,7 @@ for (const post of posts) {
 }
 const feed = await readFile('dist/feed/index.html','utf8');
 const feedCount = verifyFeed(feed);
-assert.deepEqual([...publicPaths].sort(), ['/', '/random-thoughtz/', ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)].sort());
+assert.deepEqual([...publicPaths].sort(), ['/', '/random-thoughtz/', ...topicPaths, ...posts.map(p=>p.path), ...pages.map(p=>new URL(p.link).pathname)].sort());
 const sitemap = parseXml(await readFile('dist/sitemap.xml', 'utf8'));
 assert.equal(sitemap.name, 'urlset');
 assert.equal(sitemap.attributes.xmlns, 'http://www.sitemaps.org/schemas/sitemap/0.9');

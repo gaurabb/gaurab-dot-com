@@ -1,17 +1,4 @@
 ---
-import Site from '../layouts/Site.astro';
-import { posts } from '../data/posts.mjs';
+import ThoughtzArchive from '../components/ThoughtzArchive.astro';
 ---
-<Site title="Random Thoughtz | Gaurab Bhattacharjee" description="The Random Thoughtz archive of writing by Gaurab Bhattacharjee.">
-  <div class="shell archive">
-    <p class="eyebrow">Writing archive</p>
-    <h1>Random Thoughtz</h1>
-    <p class="lead">Notes on cybersecurity, software and technology, from 2009 onward.</p>
-    <div class="archive-list">
-      {posts.map(p => <a class="archive-item" href={p.path}>
-        <time datetime={p.date}>{p.date.slice(0,10)}</time><span set:html={p.title} /><span aria-hidden="true">→</span>
-      </a>)}
-    </div>
-    <p><a class="text-link" href="/feed/">Subscribe via RSS →</a></p>
-  </div>
-</Site>
+<ThoughtzArchive />
