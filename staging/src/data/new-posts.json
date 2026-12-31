@@ -53,5 +53,19 @@
     "categories": [],
     "tags": [],
     "author": "Gaurab Bhattacharjee"
+  },
+  {
+    "id": 1000005,
+    "title": "Architecting trust in autonomous AI systems",
+    "slug": "architecting-trust-in-autonomous-systems",
+    "date": "2026-11-21T00:00:00",
+    "date_gmt": "2026-11-20T13:00:00",
+    "link": "https://gaurabb.com/2026/11/21/architecting-trust-in-autonomous-systems/",
+    "status": "publish",
+    "type": "post",
+    "categories": [],
+    "tags": [],
+    "author": "Gaurab Bhattacharjee",
+    "summary": "A support agent can read a customer complaint and propose a refund. Whose authority does it use to move the money, and how would you prove it?"
   }
 ]

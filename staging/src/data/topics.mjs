@@ -15,6 +15,7 @@ export const topicPaths = topics.map(topic => topicPath(topic.id));
 // Every published ID needs exactly one primary topic. Secondary tags are optional.
 /** @type {Record<number, {primary: TopicId, secondaryTags?: string[]}>} */
 export const postTopics = {
+  1000005: { primary: 'ai-security' },
   1000004: { primary: 'security-leadership' },
   1000003: { primary: 'security-leadership' },
   1000001: { primary: 'ai-security' },
